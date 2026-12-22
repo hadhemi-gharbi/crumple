@@ -90,6 +90,10 @@ i.liquide { background: linear-gradient(#fbf3ee 34%, #d98a9a 35% 38%, #8c1631 39
 #skill .tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 6vw, 96px); align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
 #skill .voies { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px) clamp(28px, 6vw, 96px); }
 .voie { border-top: 1px solid var(--or); padding-top: 24px; }
+.voie .cmd + .cmd { margin-top: 10px; }
+.versions { display: grid; grid-template-columns: auto 1fr; gap: 12px 28px; margin: 0; align-items: baseline; }
+.versions dt { font: 500 24px/1.2 var(--titre); }
+.versions dd { margin: 0; }
 .voie > p { margin: 8px 0 26px; }
 .voie ol { list-style: none; padding: 0; counter-reset: n; }
 .voie li { counter-increment: n; position: relative; padding: 0 0 26px 58px; }
