@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
 
-const SITE = process.env.SITE_URL ?? 'https://matiere.hadhemigharbi123.workers.dev';
+const SITE = process.env.SITE_URL ?? 'https://matiere.froisse.workers.dev';
 const skillDir = 'plugins/matiere/skills/matiere';
 const out = 'site/public';
 const mtime = new Date('2026-01-01T12:00:00'); // date fixe : même contenu, même empreinte
