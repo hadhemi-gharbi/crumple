@@ -10,7 +10,7 @@ import { Encre, Flamme, Givre, Vin } from './surface';
 import { Verre } from './verre';
 
 const MATERIALS = { papier: Papier, soie: Soie, verre: Verre, or: Or, vin: Vin, flamme: Flamme, origami: Origami, petales: Petales, encre: Encre, givre: Givre } as const;
-export type MatiereType = keyof typeof MATERIALS;
+export type CrumpleType = keyof typeof MATERIALS;
 
 const REWIND_SPEED = 1.5;
 
@@ -28,7 +28,7 @@ export class Sheet {
   private busy = false;
   private away = false;
   private alive = true;
-  private type?: MatiereType;
+  private type?: CrumpleType;
   private material?: Material;
   private card?: Card;
   private impact: [number, number] = [0, 0];
@@ -52,7 +52,7 @@ export class Sheet {
     this.impact = [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
   };
 
-  play(active: boolean, type: MatiereType, back: Vec3, target: () => Element | null, done: (active: boolean) => void): void {
+  play(active: boolean, type: CrumpleType, back: Vec3, target: () => Element | null, done: (active: boolean) => void): void {
     this.dir = active ? 1 : -1;
     this.target = target;
     this.done = done;

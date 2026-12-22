@@ -1,8 +1,8 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
-import { Matiere, type MatiereType } from 'matiere';
+import { Crumple, type CrumpleType } from 'crumple';
 import { textes } from './textes';
 
-interface Note { id: number; text: string; tag: string; ok: boolean; tone: string; trashed: boolean; gone: boolean; type: MatiereType; }
+interface Note { id: number; text: string; tag: string; ok: boolean; tone: string; trashed: boolean; gone: boolean; type: CrumpleType; }
 
 // La matière choisie dans la barre, et son nom dans le composant.
 const TYPES = { papier: 'papier', tissu: 'soie', verre: 'verre', sable: 'or', liquide: 'vin', flamme: 'flamme', origami: 'origami', petales: 'petales', encre: 'encre', givre: 'givre' } as const;
@@ -66,7 +66,7 @@ export function Cartes() {
           {notes.map((n) => (
             <li key={`${round}-${n.id}`} data-gone={n.gone || undefined}>
               <div className="clip">
-                <Matiere type={n.trashed ? n.type : TYPES[choix]} back={[0.97, 0.94, 0.87]} active={n.trashed} target={bin} onDone={(a) => a && patch(n.id, { gone: true })}>
+                <Crumple type={n.trashed ? n.type : TYPES[choix]} back={[0.97, 0.94, 0.87]} active={n.trashed} target={bin} onDone={(a) => a && patch(n.id, { gone: true })}>
                   <article className="note" style={{ background: n.tone }}>
                     <button type="button" className="check" aria-pressed={n.ok} aria-label={`${X.fait} : ${n.text}`} onClick={() => patch(n.id, { ok: !n.ok })}>
                       {n.ok && <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 11l5 5 9-12" fill="none" stroke="#fff" strokeWidth="2.5" /></svg>}
@@ -77,7 +77,7 @@ export function Cartes() {
                     </div>
                     <button type="button" className="delete" aria-label={`${geste.verbe} : ${n.text}`} onClick={() => remove(n.id)}>{geste.verbe}</button>
                   </article>
-                </Matiere>
+                </Crumple>
               </div>
             </li>
           ))}

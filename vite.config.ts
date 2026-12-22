@@ -11,7 +11,7 @@ const { version } = JSON.parse(readFileSync(new URL('./plugins/paper-animations/
 export default defineConfig({
   root: 'site',
   plugins: [{ name: 'version', transformIndexHtml: (html: string) => html.replaceAll('%VERSION%', version) }, react()],
-  resolve: { alias: { matiere: at('./plugins/paper-animations/skills/paper-animations/assets/react/index.ts') } },
+  resolve: { alias: { crumple: at('./plugins/paper-animations/skills/paper-animations/assets/react/index.ts') } },
   build: {
     outDir: at('./dist'),
     emptyOutDir: true,

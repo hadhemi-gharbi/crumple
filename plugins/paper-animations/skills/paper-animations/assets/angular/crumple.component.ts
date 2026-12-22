@@ -3,18 +3,18 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, PLATFORM_ID,
   effect, inject, input, output, untracked, viewChild,
 } from '@angular/core';
-import { Sheet, warmUp, type MatiereType } from '../core/sheet';
+import { Sheet, warmUp, type CrumpleType } from '../core/sheet';
 
 @Component({
-  selector: 'app-matiere',
+  selector: 'app-crumple',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div #inner [inert]="active()"><ng-content /></div>`,
   styles: `:host { display: block; position: relative; }`,
 })
-export class MatiereComponent {
+export class CrumpleComponent {
   /** La matière de la carte : papier, soie, verre, or, vin, flamme, origami, petales, encre ou givre. */
-  readonly type = input.required<MatiereType>();
+  readonly type = input.required<CrumpleType>();
   /** true : la carte s'en va. false : elle revient. Modifiable en plein mouvement. */
   readonly active = input.required<boolean>();
   /** Papier seulement : où tombe la boule. Sans cible, elle sort par le bas de l'écran. */

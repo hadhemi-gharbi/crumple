@@ -1,5 +1,5 @@
 {
-  "name": "matiere",
+  "name": "crumple",
   "description": "Des actions d'interface qui se comportent comme de vraies matières",
   "owner": {
     "name": "Hadhami Gharbi"
@@ -10,8 +10,5 @@
       "source": "./plugins/paper-animations",
       "description": "Dix animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme, origami, pétales, encre, givre), qu'on annule en remontant le temps"
     }
-  ],
-  "renames": {
-    "matiere": "paper-animations"
-  }
+  ]
 }

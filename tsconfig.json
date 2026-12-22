@@ -18,7 +18,7 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "paths": {
-      "matiere": [
+      "crumple": [
         "./plugins/paper-animations/skills/paper-animations/assets/react/index.ts"
       ],
       "html-to-image": [

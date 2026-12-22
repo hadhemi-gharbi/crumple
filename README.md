@@ -1,10 +1,10 @@
-# Matière
+# Crumple
 
-[English](README.en.md) · [**Essayer sur le site**](https://matiere.froisse.workers.dev/)
+[English](README.en.md) · [**Essayer sur le site**](https://crumple.froisse.workers.dev/)
 
 Des actions d'interface qui se comportent comme de vraies matières. Supprimer froisse du papier, partager plie un avion, et « Annuler » remonte le temps.
 
-[![Les dix matières : papier, soie, verre, poudre d'or, vin, flamme, origami, pétales, encre et givre](docs/matieres.jpg)](https://matiere.froisse.workers.dev/)
+[![Les dix matières : papier, soie, verre, poudre d'or, vin, flamme, origami, pétales, encre et givre](docs/materials.jpg)](https://crumple.froisse.workers.dev/)
 
 `paper-animations` est un skill pour Claude Code, l'app Claude et les autres agents qui lisent les skills. Il ajoute l'effet à ton app React ou Angular, sur tes vraies cartes HTML.
 
@@ -13,20 +13,20 @@ Des actions d'interface qui se comportent comme de vraies matières. Supprimer f
 **Dans Claude Code**
 
 ```
-/plugin marketplace add https://matiere.froisse.workers.dev/marketplace.json
-/plugin install paper-animations@matiere
+/plugin marketplace add https://crumple.froisse.workers.dev/marketplace.json
+/plugin install paper-animations@crumple
 ```
 
 **Dans l'app Claude**, sans terminal
 
-1. Télécharge [paper-animations.zip](https://matiere.froisse.workers.dev/paper-animations.zip).
+1. Télécharge [paper-animations.zip](https://crumple.froisse.workers.dev/paper-animations.zip).
 2. Active l'exécution de code dans Paramètres, puis Capacités.
 3. Ouvre [Plugins](https://claude.ai/plugins), clique sur Ajouter et importe le ZIP.
 
 **Avec un autre agent**, à la racine de ton projet
 
 ```bash
-npx skills add https://matiere.froisse.workers.dev
+npx skills add https://crumple.froisse.workers.dev
 ```
 
 ## Utiliser
@@ -72,16 +72,16 @@ Garde une matière par action dans toute l'app.
 **Dans Claude Code**, dans un terminal, puis relance Claude Code :
 
 ```bash
-claude plugin marketplace update matiere
-claude plugin update paper-animations@matiere
+claude plugin marketplace update crumple
+claude plugin update paper-animations@crumple
 ```
 
-**Dans l'app Claude** : télécharge le dernier [paper-animations.zip](https://matiere.froisse.workers.dev/paper-animations.zip), ouvre [Plugins](https://claude.ai/plugins), clique sur Ajouter et importe-le. Il remplace l'ancien.
+**Dans l'app Claude** : télécharge le dernier [paper-animations.zip](https://crumple.froisse.workers.dev/paper-animations.zip), ouvre [Plugins](https://claude.ai/plugins), clique sur Ajouter et importe-le. Il remplace l'ancien.
 
 ## Retirer
 
 ```
-/plugin uninstall paper-animations@matiere
+/plugin uninstall paper-animations@crumple
 ```
 
 Le code déjà ajouté à ton projet reste en place.

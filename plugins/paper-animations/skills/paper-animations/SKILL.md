@@ -1,6 +1,6 @@
 ---
 name: paper-animations
-description: Distinctive delete, dismiss, send and undo animations for React and Angular. The real HTML card crumples like paper, falls like silk, shatters like glass, blows away as gold dust, drowns in wine, burns, folds into a paper plane, sheds rose petals, floods with ink or freezes and melts, then comes back in reverse on undo. En français - papier froissé, soie, verre brisé, poudre d'or, vin, flamme, avion en papier, pétales, encre, givre, brûler ou jeter une carte, animation de suppression et d'annulation, Matière.
+description: Distinctive delete, dismiss, send and undo animations for React and Angular. The real HTML card crumples like paper, falls like silk, shatters like glass, blows away as gold dust, drowns in wine, burns, folds into a paper plane, sheds rose petals, floods with ink or freezes and melts, then comes back in reverse on undo. En français - papier froissé, soie, verre brisé, poudre d'or, vin, flamme, avion en papier, pétales, encre, givre, brûler ou jeter une carte, animation de suppression et d'annulation, Crumple.
 ---
 
 # Paper animations
@@ -36,23 +36,23 @@ L'effet convient à une carte ou à une note qu'on jette de temps en temps. Déc
 
 ## Installation
 
-1. Dans un dossier `matiere/` du projet, copie `assets/core/` **et** le dossier du framework, `assets/react/` ou `assets/angular/`. Garde les deux côte à côte : le second importe `../core/sheet`.
+1. Dans un dossier `crumple/` du projet, copie `assets/core/` **et** le dossier du framework, `assets/react/` ou `assets/angular/`. Garde les deux côte à côte : le second importe `../core/sheet`.
 2. Installe la dépendance avec le gestionnaire du projet (npm, pnpm, yarn ou bun) : `html-to-image@^2.2.4`.
 
 ## React
 
 ```tsx
 import { useRef, useState } from 'react';
-import { Matiere } from './matiere/react';
+import { Crumple } from './crumple/react';
 
 function Exemple() {
   const corbeille = useRef<HTMLDivElement>(null);
   const [jetee, setJetee] = useState(false);
   return (
     <>
-      <Matiere type="papier" active={jetee} target={corbeille} onDone={(a) => { /* a === true : la carte est partie */ }}>
+      <Crumple type="papier" active={jetee} target={corbeille} onDone={(a) => { /* a === true : la carte est partie */ }}>
         <MaCarte onDelete={() => setJetee(true)} />
-      </Matiere>
+      </Crumple>
       <button onClick={() => setJetee(false)} disabled={!jetee}>Annuler</button>
       <div ref={corbeille}>…</div>
     </>
@@ -64,15 +64,15 @@ function Exemple() {
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { MatiereComponent } from './matiere/angular';
+import { CrumpleComponent } from './crumple/angular';
 
 @Component({
   selector: 'app-exemple',
-  imports: [MatiereComponent, MaCarteComponent],
+  imports: [CrumpleComponent, MaCarteComponent],
   template: `
-    <app-matiere type="papier" [active]="jetee()" [target]="corbeille" (done)="fini($event)">
+    <app-crumple type="papier" [active]="jetee()" [target]="corbeille" (done)="fini($event)">
       <app-ma-carte (supprimer)="jetee.set(true)" />
-    </app-matiere>
+    </app-crumple>
     <button type="button" (click)="jetee.set(false)" [disabled]="!jetee()">Annuler</button>
     <div #corbeille>…</div>
   `,

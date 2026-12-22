@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
 
-const SITE = process.env.SITE_URL ?? 'https://matiere.froisse.workers.dev';
+const SITE = process.env.SITE_URL ?? 'https://crumple.froisse.workers.dev';
 const skillDir = 'plugins/paper-animations/skills/paper-animations';
 const out = 'site/public';
 const mtime = new Date('2026-01-01T12:00:00'); // date fixe : même contenu, même empreinte
@@ -31,10 +31,9 @@ writeFileSync(`${out}/paper-animations.zip`, zip(inside('paper-animations')));
 const plugin = zip([['.claude-plugin/plugin.json', strToU8(json({ name, version, description, license }))], ...inside('skills/paper-animations')]);
 writeFileSync(`${out}/plugin.zip`, plugin);
 writeFileSync(`${out}/marketplace.json`, json({
-  name: 'matiere',
+  name: 'crumple',
   description: "Des actions d'interface qui se comportent comme de vraies matières",
-  owner: { name: 'Matière' },
-  renames: { matiere: name },
+  owner: { name: 'Crumple' },
   plugins: [{ name, description, source: { source: 'archive', url: `${SITE}/plugin.zip`, sha256: sha256(plugin) } }],
 }));
 

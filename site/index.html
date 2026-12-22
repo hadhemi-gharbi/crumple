@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Matière, des interfaces qu’on froisse</title>
+<title>Crumple, des interfaces qu’on froisse</title>
 <meta name="description" content="Des actions d’interface qui se comportent comme de vraies matières. Un skill pour Claude, à installer en une commande.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="alternate" hreflang="fr" href="https://matiere.froisse.workers.dev/">
-<link rel="alternate" hreflang="en" href="https://matiere.froisse.workers.dev/en/">
+<link rel="alternate" hreflang="fr" href="https://crumple.froisse.workers.dev/">
+<link rel="alternate" hreflang="en" href="https://crumple.froisse.workers.dev/en/">
 <script>
 // Première visite avec un navigateur qui n'est pas en français : version anglaise.
 try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) location.replace('/en/' + location.hash); } catch {}
@@ -16,7 +16,7 @@ try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) l
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="app" class="bord"><div>
-<header><b>Matière</b><nav aria-label="Pages"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a><span class="langues" role="group" aria-label="Langue"><a lang="fr" href="/" hreflang="fr" aria-current="true" aria-label="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3a93" d="M0 0h10v20H0z"/><path fill="#d8232f" d="M20 0h10v20H20z"/></svg></a><a lang="en" href="/en/" hreflang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#1b2f6e" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#cf1f2f" stroke-width="1.500" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#cf1f2f" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></span></nav></header>
+<header><b>Crumple</b><nav aria-label="Pages"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a><span class="langues" role="group" aria-label="Langue"><a lang="fr" href="/" hreflang="fr" aria-current="true" aria-label="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3a93" d="M0 0h10v20H0z"/><path fill="#d8232f" d="M20 0h10v20H20z"/></svg></a><a lang="en" href="/en/" hreflang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#1b2f6e" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#cf1f2f" stroke-width="1.500" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#cf1f2f" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></span></nav></header>
 <main class="scene">
 <div id="txt"><h1 id="h">Supprimer, c’est froisser.</h1><p id="hint">La feuille finit à la corbeille. Annule, et elle revient avec ses plis.</p>
 <div id="ctl"><div class="row"><button type="button" class="bouton" id="go">Supprimer</button><button type="button" class="bouton clair" id="undo" disabled>Annuler</button></div>
@@ -42,8 +42,8 @@ try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) l
 <div class="voies">
 <div class="voie"><h3>Avec Claude Code</h3><p>Le plus simple : Claude modifie directement ton projet.</p><ol>
 <li>Ouvre ton projet React ou Angular dans un terminal et lance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude</pre></div></li>
-<li>Ajoute Matière à tes sources de plugins.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin marketplace add <span class="site"></span>/marketplace.json</pre></div></li>
-<li>Installe le skill. Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin install paper-animations@matiere</pre></div></li>
+<li>Ajoute Crumple à tes sources de plugins.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin marketplace add <span class="site"></span>/marketplace.json</pre></div></li>
+<li>Installe le skill. Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin install paper-animations@crumple</pre></div></li>
 <li>Demande l’effet avec tes mots.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">Quand je supprime une carte, je veux qu’elle se froisse et qu’on puisse annuler.</pre></div></li></ol></div>
 <div class="voie"><h3>Avec l’app Claude</h3><p>Sur le web ou sur ordinateur, sans terminal.</p><ol>
 <li>Télécharge le skill et garde le fichier ZIP tel quel.<br><a class="bouton dl" href="/paper-animations.zip" download>Télécharger paper-animations.zip</a></li>
@@ -51,12 +51,12 @@ try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) l
 <li>Ouvre <a href="https://claude.ai/plugins">Plugins</a>, clique sur Ajouter, puis importe le ZIP. Si ton menu affiche Personnaliser, passe par Skills, puis +.</li>
 <li>Joins ta carte React ou Angular à une conversation et demande l’effet.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">Avec le skill paper-animations, fais que cette carte se froisse quand je la supprime.</pre></div></li></ol></div>
 <div class="voie"><h3>Avec un autre agent</h3><p>Cette commande détecte ton outil et y copie le skill.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">npx skills add <span class="site"></span></pre></div></div>
-<div class="voie"><h3>Pour le mettre à jour</h3><p>Dans un terminal, puis relance Claude Code. Dans l’app Claude, télécharge le nouveau ZIP et importe-le : il remplace l’ancien.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude plugin marketplace update matiere</pre></div><div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude plugin update paper-animations@matiere</pre></div></div>
-<div class="voie"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin uninstall paper-animations@matiere</pre></div></div>
+<div class="voie"><h3>Pour le mettre à jour</h3><p>Dans un terminal, puis relance Claude Code. Dans l’app Claude, télécharge le nouveau ZIP et importe-le : il remplace l’ancien.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude plugin marketplace update crumple</pre></div><div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude plugin update paper-animations@crumple</pre></div></div>
+<div class="voie"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin uninstall paper-animations@crumple</pre></div></div>
 <div class="voie"><h3>Les versions</h3><p>La version actuelle est la %VERSION%. Pour les prochaines, le numéro dira ce qui change, par exemple :</p><dl class="versions"><dt>1.0.1</dt><dd>Une correction</dd><dt>1.1.0</dt><dd>Une nouveauté, comme une matière de plus</dd><dt>2.0.0</dt><dd>Un changement qui demande de modifier ton code</dd></dl></div>
 </div></div></section>
 
-<footer class="bord"><div><b>Matière</b><nav aria-label="Pied de page"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a><a href="/paper-animations.zip" download>Télécharger le skill</a></nav><p>© 2026 Hadhami Gharbi. Les textes des cartes sont des exemples.</p></div></footer>
+<footer class="bord"><div><b>Crumple</b><nav aria-label="Pied de page"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a><a href="/paper-animations.zip" download>Télécharger le skill</a></nav><p>© 2026 Hadhami Gharbi. Les textes des cartes sont des exemples.</p></div></footer>
 
 <button type="button" id="haut" aria-label="Revenir en haut" title="Revenir en haut"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 

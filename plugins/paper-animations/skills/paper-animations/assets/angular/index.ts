@@ -1,2 +1,2 @@
-export { MatiereComponent } from './matiere.component';
-export type { MatiereType } from '../core/sheet';
+export { CrumpleComponent } from './crumple.component';
+export type { CrumpleType } from '../core/sheet';
