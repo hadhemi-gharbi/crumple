@@ -1,13 +1,15 @@
 import { getFontEmbedCSS, toCanvas } from 'html-to-image';
 import type { Material } from './material';
 import { Or } from './or';
+import { Origami } from './origami';
 import { Papier } from './papier';
+import { Petales } from './petales';
 import { getRenderer, type Card, type Renderer, type Vec3 } from './renderer';
 import { Soie } from './soie';
-import { Flamme, Vin } from './surface';
+import { Encre, Flamme, Givre, Vin } from './surface';
 import { Verre } from './verre';
 
-const MATERIALS = { papier: Papier, soie: Soie, verre: Verre, or: Or, vin: Vin, flamme: Flamme } as const;
+const MATERIALS = { papier: Papier, soie: Soie, verre: Verre, or: Or, vin: Vin, flamme: Flamme, origami: Origami, petales: Petales, encre: Encre, givre: Givre } as const;
 export type MatiereType = keyof typeof MATERIALS;
 
 const REWIND_SPEED = 1.5;

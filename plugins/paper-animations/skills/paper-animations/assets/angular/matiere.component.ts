@@ -13,7 +13,7 @@ import { Sheet, warmUp, type MatiereType } from '../core/sheet';
   styles: `:host { display: block; position: relative; }`,
 })
 export class MatiereComponent {
-  /** La matière de la carte : papier, soie, verre, or, vin ou flamme. */
+  /** La matière de la carte : papier, soie, verre, or, vin, flamme, origami, petales, encre ou givre. */
   readonly type = input.required<MatiereType>();
   /** true : la carte s'en va. false : elle revient. Modifiable en plein mouvement. */
   readonly active = input.required<boolean>();

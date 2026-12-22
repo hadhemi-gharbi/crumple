@@ -5,7 +5,7 @@ import { textes } from './textes';
 interface Note { id: number; text: string; tag: string; ok: boolean; tone: string; trashed: boolean; gone: boolean; type: MatiereType; }
 
 // La matière choisie dans la barre, et son nom dans le composant.
-const TYPES = { papier: 'papier', tissu: 'soie', verre: 'verre', sable: 'or', liquide: 'vin', flamme: 'flamme' } as const;
+const TYPES = { papier: 'papier', tissu: 'soie', verre: 'verre', sable: 'or', liquide: 'vin', flamme: 'flamme', origami: 'origami', petales: 'petales', encre: 'encre', givre: 'givre' } as const;
 type Choix = keyof typeof TYPES;
 const ecouter = (f: () => void) => { document.addEventListener('matiere', f); return () => document.removeEventListener('matiere', f); };
 const lire = () => (document.documentElement.dataset.matiere ?? 'papier') as Choix;

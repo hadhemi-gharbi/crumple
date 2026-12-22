@@ -8,7 +8,7 @@
     {
       "name": "paper-animations",
       "source": "./plugins/paper-animations",
-      "description": "Six animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme), qu'on annule en remontant le temps"
+      "description": "Dix animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme, origami, pétales, encre, givre), qu'on annule en remontant le temps"
     }
   ],
   "renames": {

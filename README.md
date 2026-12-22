@@ -39,6 +39,10 @@ Puis demande simplement :
 | `or` | s'envole en poudre d'or |
 | `vin` | se noie dans le vin |
 | `flamme` | brûle à partir du clic |
+| `origami` | se plie en avion et s'envole |
+| `petales` | s'effeuille en pétales de rose |
+| `encre` | se couvre d'encre, puis s'efface |
+| `givre` | gèle, puis fond |
 
 React 18 ou plus, Angular 18 ou plus. Sans WebGL 2 ou avec les animations réduites, la carte disparaît en fondu. Testé dans Chromium pour l'instant.
 

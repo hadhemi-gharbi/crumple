@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Sheet, warmUp, type MatiereType } from '../core/sheet';
 
 export interface MatiereProps {
-  /** La matière de la carte : papier, soie, verre, or, vin ou flamme. */
+  /** La matière de la carte : papier, soie, verre, or, vin, flamme, origami, petales, encre ou givre. */
   type: MatiereType;
   /** true : la carte s'en va. false : elle revient. Modifiable en plein mouvement. */
   active: boolean;

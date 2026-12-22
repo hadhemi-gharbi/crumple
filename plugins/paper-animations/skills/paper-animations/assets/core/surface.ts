@@ -38,3 +38,35 @@ export class Flamme implements Material {
 
   dispose(): void { this.mesh.dispose(); }
 }
+
+/** Une tache d'encre recouvre la carte, puis se résorbe en une goutte. */
+export class Encre implements Material {
+  mesh!: Mesh;
+  readonly duration = 2.4;
+  private origin: [number, number] = [0, 0];
+
+  build(gl: WebGL2RenderingContext, width: number, height: number, impact: [number, number]): void {
+    this.mesh = quad(gl, width, height, 0);
+    this.origin = impact;
+  }
+
+  pose(t: number): Look { return { mode: Mode.Ink, progress: smooth(-0.15, 1.3, t), tint: smooth(1.4, 2.4, t), origin: this.origin }; }
+
+  dispose(): void { this.mesh.dispose(); }
+}
+
+/** Le givre gagne la carte, puis elle fond de haut en bas. */
+export class Givre implements Material {
+  mesh!: Mesh;
+  readonly duration = 2.8;
+  private origin: [number, number] = [0, 0];
+
+  build(gl: WebGL2RenderingContext, width: number, height: number, impact: [number, number]): void {
+    this.mesh = quad(gl, width, height, 0);
+    this.origin = impact;
+  }
+
+  pose(t: number): Look { return { mode: Mode.Frost, progress: smooth(-0.15, 1.35, t), tint: smooth(1.5, 2.8, t), origin: this.origin }; }
+
+  dispose(): void { this.mesh.dispose(); }
+}

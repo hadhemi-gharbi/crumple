@@ -1,13 +1,14 @@
 /** Un seul canvas WebGL, partagé par toutes les cartes et posé au-dessus de la page. */
 import { FLAME_GLSL } from './flame.glsl';
+import { FLUIDES_GLSL } from './fluides.glsl';
 
-export const Mode = { Paper: 0, Silk: 1, Glass: 2, Gold: 3, Wine: 4, Flame: 5 } as const;
+export const Mode = { Paper: 0, Silk: 1, Glass: 2, Gold: 3, Wine: 4, Flame: 5, Petal: 6, Ink: 7, Frost: 8 } as const;
 export type Mode = (typeof Mode)[keyof typeof Mode];
 
 const VERTEX = `#version 300 es
 layout(location=0) in vec3 pos;    // position affichée
 layout(location=1) in vec2 uv;
-layout(location=2) in vec3 extra;  // papier : position plissée ; soie : normale ; or : avancée du grain
+layout(location=2) in vec3 extra;  // papier : position plissée ; soie : normale ; or, pétales : avancée et teinte
 uniform vec2 res, center, offset;
 uniform float shadow, lift, bake, grain;
 out vec2 vUv; out vec3 vPos; out vec3 vExtra;
@@ -29,6 +30,7 @@ uniform sampler2D card;
 uniform float shadow, bake, mode, fade, progress, time, tint;
 uniform vec2 cell, size, origin; uniform vec3 back;
 ${FLAME_GLSL}
+${FLUIDES_GLSL}
 void main() {
   vec2 u = vUv;
   if (mode == 3.) u += (gl_PointCoord - .5) * cell;
@@ -46,17 +48,20 @@ void main() {
     } else if (draining) c = vec4(0.);
   }
   if (mode == 5.) c = flame(c, vPos.xy, size, origin, progress, time, shadow <= 0.);
+  if (mode == 7.) c = ink(c, vPos.xy, size, origin, progress, tint);
+  if (mode == 8.) c = frost(c, vPos.xy, size, origin, progress, tint);
+  if (mode == 6.) c.rgb = mix(c.rgb, mix(vec3(.93, .55, .63), vec3(.62, .07, .19), vExtra.y * .75 + vExtra.z * .35) * c.a, vExtra.x);
   c *= fade;
   if (c.a < .03) discard;
   if (shadow > 0.) { color = vec4(0., 0., 0., shadow * c.a); return; }
-  if (mode < 3.) {
+  if (mode < 3. || mode == 6.) {
     vec3 surface = mode == 0. ? vExtra : vPos;
     vec3 n = mode == 1. ? normalize(vExtra) : normalize(cross(dFdx(surface), dFdy(surface)));
     if (n.z < 0.) n = -n;
     vec3 light = normalize(vec3(-.45, -.6, .85));
     float k = mix(mode == 0. ? .42 : .38, 1., max(dot(n, light), 0.) / light.z);
     if (bake > 0.) { color = k < 1. ? vec4(0., 0., 0., (1. - k) * c.a) : vec4(vec3(min(.5, k - 1.) * c.a), min(.5, k - 1.) * c.a); return; }
-    if (gl_FrontFacing) c = vec4(back, 1.) * c.a;
+    if (gl_FrontFacing && mode < 3.) c = vec4(back, 1.) * c.a;
     float shine = pow(max(reflect(-light, n).z, 0.), mode == 2. ? 26. : 14.) * smoothstep(.9995, .985, n.z);
     c.rgb = c.rgb * min(k, 1.22) + c.a * shine * (mode == 2. ? .7 : mode == 1. ? .32 : 0.);
   }
@@ -176,11 +181,12 @@ export class Renderer {
   private last = 0;
   private dpr = 1;
 
-  constructor() {
+  /** Les vraies cartes passent au-dessus de tout ; une scène dans la page peut choisir plus bas. */
+  constructor(zIndex = 2147483000) {
     const gl = this.canvas.getContext('webgl2', { alpha: true, antialias: true, stencil: true });
     if (!gl) throw new Error('WebGL 2 indisponible');
     this.gl = gl;
-    Object.assign(this.canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '2147483000', pointerEvents: 'none', display: 'none' });
+    Object.assign(this.canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: String(zIndex), pointerEvents: 'none', display: 'none' });
     this.canvas.setAttribute('aria-hidden', 'true');
     document.body.append(this.canvas);
 
@@ -223,18 +229,30 @@ export class Renderer {
 
   stop(tick: Tick): void { this.ticks.delete(tick); }
 
-  private readonly frame = (now: number): void => {
+  /** Efface le canvas et dessine une seule image. null : le cache. */
+  paint(draw: (() => void) | null): void {
+    this.canvas.style.display = draw ? 'block' : 'none';
+    if (!draw) return;
+    this.clear();
+    draw();
+  }
+
+  private clear(): void {
     const { gl, canvas } = this;
-    const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
-    this.last = now;
     this.dpr = Math.min(2, devicePixelRatio || 1);
     const w = Math.round(innerWidth * this.dpr), h = Math.round(innerHeight * this.dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
     gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+
+  private readonly frame = (now: number): void => {
+    const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
+    this.last = now;
+    this.clear();
     for (const tick of [...this.ticks]) if (!tick(dt)) this.ticks.delete(tick);
     if (this.ticks.size) requestAnimationFrame(this.frame);
-    else canvas.style.display = 'none';
+    else this.canvas.style.display = 'none';
   };
 
   private prepare(mesh: Mesh, card: Card, look: Look): void {

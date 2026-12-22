@@ -1,6 +1,6 @@
 ---
 name: paper-animations
-description: Distinctive delete, dismiss, send and undo animations for React and Angular. The real HTML card crumples like paper, falls like silk, shatters like glass, blows away as gold dust, drowns in wine or burns, then comes back in reverse on undo. En français - papier froissé, soie, verre brisé, poudre d'or, vin, flamme, brûler ou jeter une carte, animation de suppression et d'annulation, Matière.
+description: Distinctive delete, dismiss, send and undo animations for React and Angular. The real HTML card crumples like paper, falls like silk, shatters like glass, blows away as gold dust, drowns in wine, burns, folds into a paper plane, sheds rose petals, floods with ink or freezes and melts, then comes back in reverse on undo. En français - papier froissé, soie, verre brisé, poudre d'or, vin, flamme, avion en papier, pétales, encre, givre, brûler ou jeter une carte, animation de suppression et d'annulation, Matière.
 ---
 
 # Paper animations
@@ -19,6 +19,10 @@ Le composant est prêt dans `assets/`. Copie-le, ne le réécris pas.
 | `or` | s'envole en poudre d'or | envoyer, publier, terminer |
 | `vin` | le vin monte, puis emporte la carte | vider, clore |
 | `flamme` | brûle à partir du clic | effacer pour de bon, oublier |
+| `origami` | se plie en avion et s'envole en haut à droite | partager, transférer |
+| `petales` | s'effeuille en pétales de rose | remercier, terminer en douceur |
+| `encre` | une tache d'encre part du clic, recouvre tout et s'efface | masquer, censurer |
+| `givre` | se couvre de givre depuis le clic, puis fond | mettre en pause, reporter |
 
 Si on ne précise pas, prends `papier` pour une suppression. Garde **une matière par action** dans toute l'app : elle doit vouloir dire quelque chose.
 
