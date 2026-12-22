@@ -105,9 +105,14 @@ i.liquide { background: linear-gradient(#fbf3ee 34%, #d98a9a 35% 38%, #8c1631 39
 @media (max-width: 1000px) { #haut { right: calc(50% - 22px); } }
 @media (hover: hover) { #haut:hover { background: var(--or-clair); } }
 @media (prefers-reduced-motion: reduce) { #haut { transform: none; } }
-footer { position: relative; z-index: 4; background: var(--nuit); color: var(--or-clair); padding-block: 36px clamp(20px, 3vw, 44px); overflow: clip; }
-footer p { max-width: 44ch; color: #f3e4c8; }
-footer b { display: block; font: 500 clamp(92px, 25vw, 380px)/.95 var(--titre); letter-spacing: -.045em; margin-left: -.04em; }
+footer { position: relative; z-index: 4; background: var(--ivoire); color: var(--bordeaux); }
+footer > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 14px 40px; padding-block: 40px 44px; border-top: 1px solid var(--or); }
+footer b { font: 500 30px/1 var(--titre); }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+footer nav a { padding-block: 8px; color: inherit; font-weight: 500; text-decoration: underline transparent; text-underline-offset: 6px; transition: text-decoration-color .2s; }
+footer nav a:hover, footer nav a:focus-visible { text-decoration-color: var(--or); }
+footer p { grid-column: 1 / -1; font-size: 15px; color: #7a5a50; }
+@media (max-width: 760px) { footer > div { grid-template-columns: 1fr; gap: 18px; padding-block: 32px 88px; } footer nav { display: grid; grid-template-columns: auto auto; justify-content: space-between; } }
 
 @media (max-width: 1000px) {
   #nav { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * max(5vw, 18px)); padding-inline: max(5vw, 18px); max-width: none; }
