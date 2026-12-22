@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], "jsx": "react-jsx", "types": ["vite/client"],
+    "strict": true, "noUnusedLocals": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true, "skipLibCheck": true,
+    "paths": { "matiere": ["./plugins/matiere/skills/matiere/assets/matiere/index.ts"], "html-to-image": ["./node_modules/html-to-image"], "react": ["./node_modules/@types/react"] }
+  },
+  "include": ["site", "plugins"]
+}

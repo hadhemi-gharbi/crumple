@@ -1,1 +1,52 @@
-# matiere
+# Matière
+
+Des actions d'interface qui se comportent comme de vraies matières. Supprimer froisse du papier, et « Annuler » remonte le temps.
+
+Un skill pour Claude Code et les autres agents qui lisent les skills. Il ajoute l'effet à ton app React, sur tes vraies cartes HTML.
+
+## Installer
+
+Dans Claude Code :
+
+```
+/plugin marketplace add hadhemi-gharbi/matiere
+/plugin install matiere@matiere
+```
+
+Ou dans un terminal, à la racine de ton projet :
+
+```bash
+npx skills add hadhemi-gharbi/matiere
+```
+
+Puis demande simplement :
+
+> Quand je supprime une carte, je veux qu'elle se froisse et qu'on puisse annuler.
+
+## Les matières
+
+| Matière | Action | État |
+|---|---|---|
+| Papier | Supprimer | Dans le skill |
+| Tissu | Ignorer | Démo sur le site |
+| Verre | Erreur | Démo sur le site |
+| Sable | Envoyer | Démo sur le site |
+| Liquide | Charger | Démo sur le site |
+
+React 18 ou plus. Sans WebGL 2 ou avec les animations réduites, la carte disparaît en fondu. Testé dans Chromium pour l'instant.
+
+## Développer
+
+```bash
+npm install
+npm run dev      # le site
+npm run build    # dans dist/
+npm run deploy   # Cloudflare, avec wrangler
+```
+
+- `plugins/matiere/skills/matiere/` : le skill et le composant
+- `site/` : le site, qui utilise ce même composant
+
+## Licence
+
+MIT
