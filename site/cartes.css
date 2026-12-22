@@ -1,0 +1,34 @@
+.cartes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(28px, 6vw, 96px); }
+.mots { display: flex; flex-direction: column; }
+.mots p { margin-top: 24px; max-width: 40ch; font-size: 18px; }
+.dock { display: flex; align-items: center; gap: 24px; margin-top: auto; padding-top: 40px; }
+.dock button, .cartes form button { min-height: 52px; padding: 0 28px; border: 1px solid #e3c98f; border-radius: 2px; background: #e3c98f; color: #3b0a17; }
+.dock button:disabled { background: transparent; color: #e3c98f; opacity: .55; cursor: default; }
+.panier { width: 136px; }
+.panier svg { display: block; width: 100%; }
+.cartes ul { list-style: none; margin: 0; padding: 0; }
+.cartes li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .3s cubic-bezier(.23, 1, .32, 1); }
+.cartes li[data-gone] { grid-template-rows: 0fr; }
+.clip { overflow: hidden; }
+.clip > div { margin-bottom: 14px; }
+.note { display: flex; align-items: center; gap: 18px; min-height: 112px; padding: 18px 22px; border-radius: 2px; color: #5a1022; box-shadow: inset 0 0 0 7px rgb(255 255 255 / .35), inset 0 0 0 8px rgb(176 141 74 / .6); }
+.note :focus-visible { outline-offset: 1px; }
+.check { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid #5a1022; border-radius: 50%; background: transparent; }
+.check[aria-pressed='true'] { background: #5a1022; }
+.body { flex: 1; }
+.body input { width: 100%; padding: 2px 6px; margin-left: -6px; border: 0; background: transparent; color: inherit; font: 500 26px/1.3 'Bodoni Moda', Didot, serif; text-overflow: ellipsis; }
+.body span { font-size: 15px; }
+.delete { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid #5a1022; border-radius: 2px; background: transparent; color: #5a1022; }
+.cartes form { display: flex; gap: 12px; margin-top: 8px; }
+.cartes form input { flex: 1; min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #e3c98f; border-radius: 0; background: transparent; color: #fff4df; font: 500 18px 'Hanken Grotesk', system-ui, sans-serif; }
+.cartes form input::placeholder { color: #e6cfae; opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) {
+  .cartes { grid-template-columns: minmax(0, 1fr); }
+  .mots { display: contents; }
+  .mots p { margin-top: -22px; }
+  .dock { order: 3; justify-content: space-between; margin: 0; padding: 0; flex-direction: row-reverse; }
+  .panier { width: 100px; }
+}
+@media (max-width: 480px) { .note { gap: 12px; padding: 16px; } .body input { font-size: 21px; } .delete { padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .cartes li { transition: none; } }

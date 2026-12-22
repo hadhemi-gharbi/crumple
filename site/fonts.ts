@@ -1,4 +1,5 @@
-import '@fontsource/gabarito/latin-500.css';
-import '@fontsource/gabarito/latin-700.css';
-import '@fontsource/gabarito/latin-900.css';
-import '@fontsource/caveat/latin-700.css';
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-500-italic.css';
+import '@fontsource/hanken-grotesk/latin-500.css';
+import '@fontsource/hanken-grotesk/latin-600.css';
+import '@fontsource/pinyon-script/latin-400.css';
