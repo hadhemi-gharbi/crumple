@@ -1,7 +1,7 @@
 {
   "name": "paper-animations",
-  "version": "0.2.1",
-  "description": "Froisse une vraie carte React ou Angular comme du papier, et l'annule en remontant le temps",
+  "version": "0.3.0",
+  "description": "Six animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme), qu'on annule en remontant le temps",
   "author": {
     "name": "Hadhami Gharbi"
   },

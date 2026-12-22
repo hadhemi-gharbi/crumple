@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { PaperSheet, warmUp } from '../core/paper';
+import { Sheet, warmUp, type MatiereType } from '../core/sheet';
 
 export interface MatiereProps {
-  /** La matière de la carte. Le papier est la première ; les autres suivront. */
-  type: 'papier';
-  /** true : la carte est froissée et jetée. false : elle revient. Modifiable en plein mouvement. */
+  /** La matière de la carte : papier, soie, verre, or, vin ou flamme. */
+  type: MatiereType;
+  /** true : la carte s'en va. false : elle revient. Modifiable en plein mouvement. */
   active: boolean;
-  /** Où tombe la boule. Sans cible, elle sort par le bas de l'écran. */
+  /** Papier seulement : où tombe la boule. Sans cible, elle sort par le bas de l'écran. */
   target?: RefObject<Element | null>;
   /** Appelé quand le mouvement est fini. */
   onDone?: (active: boolean) => void;
@@ -17,23 +17,24 @@ export interface MatiereProps {
   children: ReactNode;
 }
 
-export function Matiere({ active, target, onDone, back = [0.93, 0.95, 1], children }: MatiereProps) {
+export function Matiere({ type, active, target, onDone, back = [0.93, 0.95, 1], children }: MatiereProps) {
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const sheet = useRef<PaperSheet | null>(null);
-  const latest = useRef({ target, onDone, back });
-  useEffect(() => { latest.current = { target, onDone, back }; });
+  const sheet = useRef<Sheet | null>(null);
+  const latest = useRef({ type, target, onDone, back });
+  useEffect(() => { latest.current = { type, target, onDone, back }; });
 
   useEffect(() => {
-    if (inner.current) void warmUp(inner.current);
+    if (!box.current || !inner.current) return;
+    sheet.current = new Sheet(box.current, inner.current);
+    void warmUp(inner.current);
     return () => { sheet.current?.destroy(); sheet.current = null; };
   }, []);
 
   useEffect(() => {
     if (inner.current) inner.current.inert = active; // propriété du DOM : marche avec React 18 et 19
-    if (!box.current || !inner.current || (!active && !sheet.current)) return;
-    sheet.current ??= new PaperSheet(box.current, inner.current, latest.current.back);
-    sheet.current.play(active, () => latest.current.target?.current ?? null, (a) => latest.current.onDone?.(a));
+    const { type, back } = latest.current;
+    sheet.current?.play(active, type, back, () => latest.current.target?.current ?? null, (a) => latest.current.onDone?.(a));
   }, [active]);
 
   return (

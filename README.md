@@ -31,13 +31,14 @@ Puis demande simplement :
 
 ## Les matières
 
-| Matière | Action | État |
-|---|---|---|
-| Papier | Supprimer | Dans le skill |
-| Tissu | Ignorer | Démo sur le site |
-| Verre | Erreur | Démo sur le site |
-| Sable | Envoyer | Démo sur le site |
-| Liquide | Charger | Démo sur le site |
+| `type` | Ce qui se passe |
+|---|---|
+| `papier` | se froisse et tombe dans la corbeille |
+| `soie` | se décroche et glisse |
+| `verre` | se brise là où on clique |
+| `or` | s'envole en poudre d'or |
+| `vin` | se noie dans le vin |
+| `flamme` | brûle à partir du clic |
 
 React 18 ou plus, Angular 18 ou plus. Sans WebGL 2 ou avec les animations réduites, la carte disparaît en fondu. Testé dans Chromium pour l'instant.
 

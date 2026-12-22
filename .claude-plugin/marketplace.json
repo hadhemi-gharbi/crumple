@@ -8,7 +8,7 @@
     {
       "name": "paper-animations",
       "source": "./plugins/paper-animations",
-      "description": "Froisse une vraie carte React ou Angular comme du papier, et l'annule en remontant le temps"
+      "description": "Six animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme), qu'on annule en remontant le temps"
     }
   ],
   "renames": {
