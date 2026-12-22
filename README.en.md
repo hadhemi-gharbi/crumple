@@ -13,7 +13,7 @@ Interface actions that behave like real materials. Deleting crumples paper, shar
 **In Claude Code**
 
 ```
-/plugin marketplace add hadhemi-gharbi/matiere
+/plugin marketplace add https://matiere.froisse.workers.dev/marketplace.json
 /plugin install paper-animations@matiere
 ```
 
@@ -26,7 +26,7 @@ Interface actions that behave like real materials. Deleting crumples paper, shar
 **With another agent**, at the root of your project
 
 ```bash
-npx skills add hadhemi-gharbi/matiere
+npx skills add https://matiere.froisse.workers.dev
 ```
 
 ## Use
@@ -88,7 +88,7 @@ Code already added to your project stays in place.
 
 ## Versions
 
-Every version is listed in [Releases](https://github.com/hadhemi-gharbi/matiere/releases).
+Every version is listed in [Releases](../../releases).
 
 | Number | What changes |
 |---|---|

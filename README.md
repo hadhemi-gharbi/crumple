@@ -13,7 +13,7 @@ Des actions d'interface qui se comportent comme de vraies matières. Supprimer f
 **Dans Claude Code**
 
 ```
-/plugin marketplace add hadhemi-gharbi/matiere
+/plugin marketplace add https://matiere.froisse.workers.dev/marketplace.json
 /plugin install paper-animations@matiere
 ```
 
@@ -26,7 +26,7 @@ Des actions d'interface qui se comportent comme de vraies matières. Supprimer f
 **Avec un autre agent**, à la racine de ton projet
 
 ```bash
-npx skills add hadhemi-gharbi/matiere
+npx skills add https://matiere.froisse.workers.dev
 ```
 
 ## Utiliser
@@ -88,7 +88,7 @@ Le code déjà ajouté à ton projet reste en place.
 
 ## Versions
 
-Toutes les versions sont dans [Releases](https://github.com/hadhemi-gharbi/matiere/releases).
+Toutes les versions sont dans [Releases](../../releases).
 
 | Numéro | Ce qui change |
 |---|---|
