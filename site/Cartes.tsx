@@ -1,21 +1,18 @@
 import { useRef, useState } from 'react';
 import { Matiere } from 'matiere';
+import { textes } from './textes';
 
 interface Note { id: number; text: string; tag: string; ok: boolean; tone: string; trashed: boolean; gone: boolean; }
 
 const TONES = ['#fffdf7', '#f4ddd6', '#efdfb6', '#dfe8dc'];
-const START: Note[] = [
-  ['Apprendre le banjo', 'Musique'],
-  ['Ouvrir un café-lapin', 'Grand projet'],
-  ['Inventer une huitième couleur', 'Science'],
-  ['Rappeler mamie', 'Aujourd’hui'],
-].map(([text, tag], i) => ({ id: i, text, tag, ok: i === 3, tone: TONES[i], trashed: false, gone: false }));
-
+const X = textes.notes;
+const START: Note[] = X.liste.map(([text, tag], i) => ({ id: i, text, tag, ok: i === 3, tone: TONES[i], trashed: false, gone: false }));
 
 export function Cartes() {
   const [notes, setNotes] = useState<Note[]>(START);
   const [history, setHistory] = useState<number[]>([]);
   const [draft, setDraft] = useState('');
+  const [round, setRound] = useState(0);
   const bin = useRef<HTMLDivElement>(null);
 
   const patch = (id: number, change: Partial<Note>) => setNotes((all) => all.map((n) => (n.id === id ? { ...n, ...change } : n)));
@@ -26,18 +23,20 @@ export function Cartes() {
     setHistory((h) => h.slice(0, -1));
     patch(id, { trashed: false, gone: false });
   };
+  // Nouvelles clés : les cartes repartent neuves, sans leurs plis.
+  const reset = () => { setNotes(START); setHistory([]); setDraft(''); setRound((r) => r + 1); };
   const add = () => {
     const text = draft.trim();
     if (!text) return;
-    setNotes((all) => { const id = Math.max(-1, ...all.map((n) => n.id)) + 1; return [...all, { id, text, tag: 'Nouvelle', ok: false, tone: TONES[id % 4], trashed: false, gone: false }]; });
+    setNotes((all) => { const id = Math.max(-1, ...all.map((n) => n.id)) + 1; return [...all, { id, text, tag: X.tag, ok: false, tone: TONES[id % 4], trashed: false, gone: false }]; });
     setDraft('');
   };
 
   return (
     <div className="cartes">
       <div className="mots">
-        <h2>Essaie sur de vraies cartes.</h2>
-        <p>Ce ne sont pas des images. Modifie un texte, coche une note, puis jette-la : elle se froisse telle que tu l’as laissée.</p>
+        <h2>{X.titre}</h2>
+        <p>{X.intro}</p>
         <div className="dock">
           <div ref={bin} className="panier">
             <svg viewBox="0 0 118 130" aria-hidden="true">
@@ -48,25 +47,26 @@ export function Cartes() {
               <path d="M7 22C7 41 111 41 111 22" fill="none" stroke="#e3c98f" strokeWidth="5" />
             </svg>
           </div>
-          <button type="button" onClick={undo} disabled={!history.length}>Annuler{history.length > 1 ? ` (${history.length})` : ''}</button>
+          <button type="button" onClick={undo} disabled={!history.length}>{X.annuler}{history.length > 1 ? ` (${history.length})` : ''}</button>
+          <button type="button" className="reset" onClick={reset} disabled={notes === START}>{X.recommencer}</button>
         </div>
       </div>
 
       <section className="board">
         <ul>
           {notes.map((n) => (
-            <li key={n.id} data-gone={n.gone || undefined}>
+            <li key={`${round}-${n.id}`} data-gone={n.gone || undefined}>
               <div className="clip">
                 <Matiere type="papier" back={[0.97, 0.94, 0.87]} active={n.trashed} target={bin} onDone={(a) => a && patch(n.id, { gone: true })}>
                   <article className="note" style={{ background: n.tone }}>
-                    <button type="button" className="check" aria-pressed={n.ok} aria-label={`Fait : ${n.text}`} onClick={() => patch(n.id, { ok: !n.ok })}>
+                    <button type="button" className="check" aria-pressed={n.ok} aria-label={`${X.fait} : ${n.text}`} onClick={() => patch(n.id, { ok: !n.ok })}>
                       {n.ok && <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 11l5 5 9-12" fill="none" stroke="#fff" strokeWidth="2.5" /></svg>}
                     </button>
                     <div className="body">
-                      <input id={`note-${n.id}`} aria-label="Texte de la note" value={n.text} onChange={(e) => patch(n.id, { text: e.target.value })} style={{ textDecoration: n.ok ? 'line-through' : 'none' }} />
+                      <input id={`note-${n.id}`} aria-label={X.texte} value={n.text} onChange={(e) => patch(n.id, { text: e.target.value })} style={{ textDecoration: n.ok ? 'line-through' : 'none' }} />
                       <span>{n.tag}</span>
                     </div>
-                    <button type="button" className="delete" aria-label={`Jeter : ${n.text}`} onClick={() => remove(n.id)}>Jeter</button>
+                    <button type="button" className="delete" aria-label={`${X.jeter} : ${n.text}`} onClick={() => remove(n.id)}>{X.jeter}</button>
                   </article>
                 </Matiere>
               </div>
@@ -74,12 +74,12 @@ export function Cartes() {
           ))}
         </ul>
         <form onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <input id="draft" aria-label="Nouvelle note" placeholder="Une idée à jeter ?" value={draft} onChange={(e) => setDraft(e.target.value)} />
-          <button type="submit">Ajouter</button>
+          <input id="draft" aria-label={X.nouvelle} placeholder={X.exemple} value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <button type="submit">{X.ajouter}</button>
         </form>
       </section>
 
-      <p className="sr" role="status">{history.length ? `${history.length} note(s) à la corbeille` : ''}</p>
+      <p className="sr" role="status">{history.length ? `${X.corbeille} : ${history.length}` : ''}</p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { PaperSheet, warmUp } from './paper';
+import { PaperSheet, warmUp } from '../core/paper';
 
 export interface MatiereProps {
   /** La matière de la carte. Le papier est la première ; les autres suivront. */

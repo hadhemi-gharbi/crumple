@@ -1,8 +1,0 @@
-{
-  "name": "matiere",
-  "version": "0.1.0",
-  "description": "Froisse une vraie carte React comme du papier, et l'annule en remontant le temps",
-  "author": { "name": "Hadhami Gharbi" },
-  "repository": "https://github.com/hadhemi-gharbi/matiere",
-  "license": "MIT"
-}

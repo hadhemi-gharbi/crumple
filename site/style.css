@@ -30,6 +30,9 @@ header b { font: 500 30px/1 var(--titre); letter-spacing: -.01em; }
 header nav { display: flex; gap: clamp(14px, 2.6vw, 34px); }
 header a { padding-block: 10px; text-decoration: none; }
 header a:hover { text-decoration: underline; }
+.langues { display: flex; gap: 2px; margin-left: clamp(0px, 1vw, 12px); }
+header .langues a { min-width: 40px; text-align: center; }
+.langues a[aria-current] { text-decoration: underline; }
 .scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 64px); }
 #txt { align-self: center; position: relative; z-index: 3; padding-block: 24px; }
 h1 { font-size: clamp(46px, 6.6vw, 104px); line-height: .96; letter-spacing: -.025em; }
@@ -106,7 +109,7 @@ footer b { display: block; font: 500 clamp(92px, 25vw, 380px)/.95 var(--titre); 
   label { margin-top: 14px; max-width: none; }
   .bin { width: 84px; height: 92px; }
   .bouton { padding: 0 24px; }
-  header nav a:first-child { display: none; }
+  header nav > a:first-child, header nav > a:nth-child(2) { display: none; }
   #temps .tete, #skill .tete, #skill .voies { grid-template-columns: minmax(0, 1fr); }
   #temps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #temps li:nth-child(odd) { border-left: 0; } #temps li:nth-child(n + 3) { border-top: 1px solid rgb(176 141 74 / .45); }

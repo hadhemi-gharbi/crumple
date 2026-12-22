@@ -34,6 +34,8 @@ void main() {
   color = vec4(min(c.rgb * min(k, 1.22), vec3(c.a)), c.a);
 }`;
 
+const UNIFORMS = ['res', 'center', 'offset', 'shadow', 'lift', 'bake', 'back'] as const;
+
 export interface Drawable {
   readonly mesh: Mesh;
   readonly texture: WebGLTexture;
@@ -114,7 +116,7 @@ type Tick = (dt: number) => boolean; // false = terminé
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
   private readonly canvas = document.createElement('canvas');
-  private readonly u: Record<string, WebGLUniformLocation | null> = {};
+  private readonly u = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
   private readonly ticks = new Set<Tick>();
   private last = 0;
   private dpr = 1;
@@ -137,7 +139,7 @@ export class Renderer {
     }
     gl.linkProgram(program);
     gl.useProgram(program);
-    for (const name of ['res', 'center', 'offset', 'shadow', 'lift', 'bake', 'back']) this.u[name] = gl.getUniformLocation(program, name);
+    for (const name of UNIFORMS) this.u[name] = gl.getUniformLocation(program, name);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthFunc(gl.LEQUAL);

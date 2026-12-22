@@ -4,7 +4,9 @@
 .dock { display: flex; align-items: center; gap: 24px; margin-top: auto; padding-top: 40px; }
 .dock button, .cartes form button { min-height: 52px; padding: 0 28px; border: 1px solid #e3c98f; border-radius: 2px; background: #e3c98f; color: #3b0a17; }
 .dock button:disabled { background: transparent; color: #e3c98f; opacity: .55; cursor: default; }
-.panier { width: 136px; }
+.dock .reset { padding: 0; border: 0; background: none; color: #fff4df; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.dock .reset:disabled { visibility: hidden; }
+.panier { flex: none; width: 136px; }
 .panier svg { display: block; width: 100%; }
 .cartes ul { list-style: none; margin: 0; padding: 0; }
 .cartes li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .3s cubic-bezier(.23, 1, .32, 1); }
@@ -27,8 +29,8 @@
   .cartes { grid-template-columns: minmax(0, 1fr); }
   .mots { display: contents; }
   .mots p { margin-top: -22px; }
-  .dock { order: 3; justify-content: space-between; margin: 0; padding: 0; flex-direction: row-reverse; }
-  .panier { width: 100px; }
+  .dock { order: 3; justify-content: space-between; margin: 0; padding: 0; flex-wrap: wrap; gap: 14px 20px; }
+  .panier { width: 100px; order: 3; }
 }
 @media (max-width: 480px) { .note { gap: 12px; padding: 16px; } .body input { font-size: 21px; } .delete { padding: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { .cartes li { transition: none; } }

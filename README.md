@@ -2,7 +2,7 @@
 
 Des actions d'interface qui se comportent comme de vraies matières. Supprimer froisse du papier, et « Annuler » remonte le temps.
 
-Un skill pour Claude Code et les autres agents qui lisent les skills. Il ajoute l'effet à ton app React, sur tes vraies cartes HTML.
+Un skill, `paper-animations`, pour Claude Code et les autres agents qui lisent les skills. Il ajoute l'effet à ton app React ou Angular, sur tes vraies cartes HTML.
 
 ## Installer
 
@@ -10,7 +10,7 @@ Dans Claude Code :
 
 ```
 /plugin marketplace add hadhemi-gharbi/matiere
-/plugin install matiere@matiere
+/plugin install paper-animations@matiere
 ```
 
 Ou dans un terminal, à la racine de ton projet :
@@ -21,7 +21,7 @@ npx skills add hadhemi-gharbi/matiere
 
 Ou dans l'app Claude, sans terminal :
 
-1. Télécharge `matiere.zip` sur le site, ou crée-le avec `npm install` puis `npm run build` (il est dans `dist/`).
+1. Télécharge `paper-animations.zip` sur le site, ou crée-le avec `npm install` puis `npm run build` (il est dans `dist/`).
 2. Active l'exécution de code dans Paramètres, puis Capacités.
 3. Ouvre https://claude.ai/plugins, clique sur Ajouter et importe le ZIP.
 
@@ -39,7 +39,7 @@ Puis demande simplement :
 | Sable | Envoyer | Démo sur le site |
 | Liquide | Charger | Démo sur le site |
 
-React 18 ou plus. Sans WebGL 2 ou avec les animations réduites, la carte disparaît en fondu. Testé dans Chromium pour l'instant.
+React 18 ou plus, Angular 18 ou plus. Sans WebGL 2 ou avec les animations réduites, la carte disparaît en fondu. Testé dans Chromium pour l'instant.
 
 ## Développer
 
@@ -50,7 +50,7 @@ npm run build    # dans dist/
 npm run deploy   # Cloudflare, avec wrangler
 ```
 
-- `plugins/matiere/skills/matiere/` : le skill et le composant
+- `plugins/paper-animations/skills/paper-animations/` : le skill et le composant
 - `site/` : le site, qui utilise ce même composant
 
 ## Licence

@@ -5,12 +5,18 @@
 <title>Matière, des interfaces qu’on froisse</title>
 <meta name="description" content="Des actions d’interface qui se comportent comme de vraies matières. Un skill pour Claude, à installer en une commande.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="fr" href="https://matiere.froisse.workers.dev/">
+<link rel="alternate" hreflang="en" href="https://matiere.froisse.workers.dev/en/">
+<script>
+// Première visite avec un navigateur qui n'est pas en français : version anglaise.
+try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) location.replace('/en/' + location.hash); } catch {}
+</script>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="app" class="bord"><div>
-<header><b>Matière</b><nav aria-label="Pages"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a></nav></header>
+<header><b>Matière</b><nav aria-label="Pages"><a href="#temps">Le principe</a><a href="#cartes">Essayer</a><a href="#skill">Installer</a><span class="langues" role="group" aria-label="Langue"><a lang="fr" href="/" hreflang="fr" aria-current="true" aria-label="Français">FR</a><a lang="en" href="/en/" hreflang="en" aria-label="English">EN</a></span></nav></header>
 <main class="scene">
 <div id="txt"><h1 id="h">Supprimer, c’est froisser.</h1><p id="hint">La feuille finit à la corbeille. Annule, et elle revient avec ses plis.</p>
 <div id="ctl"><div class="row"><button type="button" class="bouton" id="go">Supprimer</button><button type="button" class="bouton clair" id="undo" disabled>Annuler</button></div>
@@ -28,20 +34,20 @@
 <section id="cartes" class="bord"><div id="demo"><h2>Essaie sur de vraies cartes.</h2></div></section>
 
 <section id="skill" class="bord"><div>
-<div class="tete"><h2>Installe-le dans Claude.</h2><p>Matière est un skill gratuit. Il apprend à Claude à froisser les vraies cartes de ton app React. Le papier est prêt ; la soie, le verre, la poudre d’or et le vin sont encore des démos.</p></div>
+<div class="tete"><h2>Installe-le dans Claude.</h2><p>Le skill <b>paper-animations</b> est gratuit. Il apprend à Claude à froisser les vraies cartes de ton app React ou Angular. Le papier est prêt ; la soie, le verre, la poudre d’or et le vin sont encore des démos.</p></div>
 <div class="voies">
 <div class="voie"><h3>Avec Claude Code</h3><p>Le plus simple : Claude modifie directement ton projet.</p><ol>
-<li>Ouvre ton projet React dans un terminal et lance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude</pre></div></li>
+<li>Ouvre ton projet React ou Angular dans un terminal et lance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">claude</pre></div></li>
 <li>Ajoute Matière à tes sources de plugins.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin marketplace add <span class="site"></span>/marketplace.json</pre></div></li>
-<li>Installe le skill. Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin install matiere@matiere</pre></div></li>
+<li>Installe le skill. Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin install paper-animations@matiere</pre></div></li>
 <li>Demande l’effet avec tes mots.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">Quand je supprime une carte, je veux qu’elle se froisse et qu’on puisse annuler.</pre></div></li></ol></div>
 <div class="voie"><h3>Avec l’app Claude</h3><p>Sur le web ou sur ordinateur, sans terminal.</p><ol>
-<li>Télécharge le skill et garde le fichier ZIP tel quel.<br><a class="bouton dl" href="matiere.zip" download>Télécharger matiere.zip</a></li>
+<li>Télécharge le skill et garde le fichier ZIP tel quel.<br><a class="bouton dl" href="/paper-animations.zip" download>Télécharger paper-animations.zip</a></li>
 <li>Active l’exécution de code dans Paramètres, puis Capacités.</li>
 <li>Ouvre <a href="https://claude.ai/plugins">Plugins</a>, clique sur Ajouter, puis importe le ZIP. Si ton menu affiche Personnaliser, passe par Skills, puis +.</li>
-<li>Joins ta carte React à une conversation et demande l’effet.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">Avec le skill Matière, fais que cette carte se froisse quand je la supprime.</pre></div></li></ol></div>
+<li>Joins ta carte React ou Angular à une conversation et demande l’effet.<div class="cmd"><button type="button">Copier</button><pre tabindex="0">Avec le skill paper-animations, fais que cette carte se froisse quand je la supprime.</pre></div></li></ol></div>
 <div class="voie"><h3>Avec un autre agent</h3><p>Cette commande détecte ton outil et y copie le skill.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">npx skills add <span class="site"></span></pre></div></div>
-<div class="voie"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin uninstall matiere@matiere</pre></div></div>
+<div class="voie"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button type="button">Copier</button><pre tabindex="0">/plugin uninstall paper-animations@matiere</pre></div></div>
 </div></div></section>
 
 <footer class="bord"><div><p>Papier, soie, verre, poudre d’or et vin. Les textes des cartes sont des exemples.</p><b aria-hidden="true">Matière</b></div></footer>

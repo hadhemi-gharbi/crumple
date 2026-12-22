@@ -1,8 +1,17 @@
 {
   "name": "matiere",
   "description": "Des actions d'interface qui se comportent comme de vraies matières",
-  "owner": { "name": "Hadhami Gharbi" },
+  "owner": {
+    "name": "Hadhami Gharbi"
+  },
   "plugins": [
-    { "name": "matiere", "source": "./plugins/matiere", "description": "Froisse une vraie carte React comme du papier, et l'annule en remontant le temps" }
-  ]
+    {
+      "name": "paper-animations",
+      "source": "./plugins/paper-animations",
+      "description": "Froisse une vraie carte React ou Angular comme du papier, et l'annule en remontant le temps"
+    }
+  ],
+  "renames": {
+    "matiere": "paper-animations"
+  }
 }

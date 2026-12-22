@@ -7,11 +7,11 @@ const at = (path: string): string => fileURLToPath(new URL(path, import.meta.url
 export default defineConfig({
   root: 'site',
   plugins: [react()],
-  resolve: { alias: { matiere: at('./plugins/matiere/skills/matiere/assets/matiere/index.ts') } },
+  resolve: { alias: { matiere: at('./plugins/paper-animations/skills/paper-animations/assets/react/index.ts') } },
   build: {
     outDir: at('./dist'),
     emptyOutDir: true,
     assetsInlineLimit: 100_000, // polices intégrées : la capture des cartes en a besoin
-    rollupOptions: { input: [at('./site/index.html'), at('./site/react/index.html')] },
+    rollupOptions: { input: [at('./site/index.html'), at('./site/en/index.html'), at('./site/react/index.html')] },
   },
 });
