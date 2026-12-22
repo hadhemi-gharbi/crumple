@@ -67,14 +67,34 @@ Keep one material per action across the whole app.
 - Without WebGL 2, or with reduced motion, the card fades out.
 - Tested in Chromium, with React 19, Angular 18 and Angular 22. Not yet tested in Safari or Firefox.
 
-## Update or remove
+## Update
+
+**In Claude Code**, from a terminal, then restart Claude Code:
+
+```bash
+claude plugin marketplace update matiere
+claude plugin update paper-animations@matiere
+```
+
+**In the Claude app**: download the latest [paper-animations.zip](https://matiere.froisse.workers.dev/paper-animations.zip), open [Plugins](https://claude.ai/plugins), click Add and upload it. It replaces the old one.
+
+## Remove
 
 ```
-/plugin marketplace update matiere
 /plugin uninstall paper-animations@matiere
 ```
 
 Code already added to your project stays in place.
+
+## Versions
+
+Every version is listed in [Releases](https://github.com/hadhemi-gharbi/matiere/releases).
+
+| Number | What changes |
+|---|---|
+| `v1.0.1` | a fix |
+| `v1.1.0` | something new, such as another material |
+| `v2.0.0` | a change that requires editing your code |
 
 ## Develop
 

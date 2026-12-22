@@ -67,14 +67,34 @@ Garde une matière par action dans toute l'app.
 - Sans WebGL 2, ou avec les animations réduites, la carte disparaît en fondu.
 - Testé dans Chromium, avec React 19, Angular 18 et Angular 22. Pas encore testé dans Safari ni Firefox.
 
-## Mettre à jour ou retirer
+## Mettre à jour
+
+**Dans Claude Code**, dans un terminal, puis relance Claude Code :
+
+```bash
+claude plugin marketplace update matiere
+claude plugin update paper-animations@matiere
+```
+
+**Dans l'app Claude** : télécharge le dernier [paper-animations.zip](https://matiere.froisse.workers.dev/paper-animations.zip), ouvre [Plugins](https://claude.ai/plugins), clique sur Ajouter et importe-le. Il remplace l'ancien.
+
+## Retirer
 
 ```
-/plugin marketplace update matiere
 /plugin uninstall paper-animations@matiere
 ```
 
 Le code déjà ajouté à ton projet reste en place.
+
+## Versions
+
+Toutes les versions sont dans [Releases](https://github.com/hadhemi-gharbi/matiere/releases).
+
+| Numéro | Ce qui change |
+|---|---|
+| `v1.0.1` | une correction |
+| `v1.1.0` | une nouveauté, par exemple une matière de plus |
+| `v2.0.0` | un changement qui demande de modifier ton code |
 
 ## Développer
 
