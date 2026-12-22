@@ -43,7 +43,14 @@ header a{font-size:17px;font-weight:700;color:inherit;padding:10px 0}
 .cmd pre{margin:0;padding:20px 116px 20px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 ui-monospace,Menlo,monospace}
 .cmd button{position:absolute;top:10px;right:10px;min-height:44px;padding:0 16px;border:0;background:#ffd23f;color:#14257a;font-size:16px}
 #skill a{color:inherit;font-weight:700}
-#skill .ask{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.25}
+#skill .top{grid-column:1/-1}#skill .top p{max-width:62ch}#skill .top a{margin-right:18px}
+#skill h3{font-size:28px;font-weight:900;line-height:1.1}#skill .way p,#skill .more p{margin:0 0 18px}
+#skill ol{list-style:none;margin:0;padding:0;counter-reset:n}
+#skill li{counter-increment:n;position:relative;padding:0 0 22px 54px;font-size:17px}
+#skill li::before{content:counter(n);position:absolute;left:0;top:-5px;width:36px;height:36px;border-radius:50%;background:#14257a;color:#fff;display:grid;place-items:center;font-weight:900}
+#skill li .cmd{margin:12px 0 0}
+.dl{display:flex;align-items:center;width:fit-content;min-height:50px;margin-top:12px;padding:0 22px;border-radius:99px;background:#14257a;text-decoration:none}#skill .dl{color:#fff}
+#skill :focus-visible{outline-color:#14257a}
 @media(max-width:760px){#skill>div{grid-template-columns:minmax(0,1fr)}.cmd pre{padding:18px 108px 18px 16px;font-size:14px}}
 </style></head><body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -60,14 +67,23 @@ header a{font-size:17px;font-weight:700;color:inherit;padding:10px 0}
 <nav id="nav" aria-label="Matières"></nav>
 </div>
 <section id="skill"><div>
-<div><h2>Demande-le à Claude, il l'installe.</h2>
-<p>Matière est un skill gratuit. Il apprend à Claude à poser l'effet sur les vraies cartes de ton app React.</p>
-<p>Le papier est prêt. Le tissu, le verre, le sable et le liquide sont encore des démos.</p>
-<p><a href="react/">Essayer sur de vraies cartes</a><br><a href="https://github.com/hadhemi-gharbi/matiere">Voir le code sur GitHub</a></p></div>
-<div><h3>Dans Claude Code</h3><div class="cmd"><button>Copier</button><pre tabindex="0">/plugin marketplace add hadhemi-gharbi/matiere</pre></div>
-<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin install matiere@matiere</pre></div>
-<h3>Ou dans un terminal</h3><div class="cmd"><button>Copier</button><pre tabindex="0">npx skills add hadhemi-gharbi/matiere</pre></div>
-<h3>Ensuite, écris à Claude</h3><p class="ask">« Quand je supprime une carte, je veux qu'elle se froisse et qu'on puisse annuler. »</p></div>
+<div class="top"><h2>Installe-le dans Claude.</h2>
+<p>Matière est un skill gratuit. Il apprend à Claude à froisser les vraies cartes de ton app React, et à les faire revenir quand on annule. Le papier est prêt. Le tissu, le verre, le sable et le liquide sont encore des démos.</p>
+<p><a href="react/index.html">Essayer sur de vraies cartes</a> <a href="https://github.com/hadhemi-gharbi/matiere">Voir le code sur GitHub</a></p></div>
+<div class="way"><h3>Avec Claude Code</h3><p>Le plus simple : Claude modifie directement ton projet.</p><ol>
+<li><b>Ouvre ton projet React</b> dans un terminal et lance Claude Code.<div class="cmd"><button>Copier</button><pre tabindex="0">claude</pre></div></li>
+<li><b>Ajoute Matière</b> à tes sources de plugins.<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin marketplace add hadhemi-gharbi/matiere</pre></div></li>
+<li><b>Installe le skill.</b> Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin install matiere@matiere</pre></div></li>
+<li><b>Demande l'effet</b> avec tes mots.<div class="cmd"><button>Copier</button><pre tabindex="0">Quand je supprime une carte, je veux qu'elle se froisse et qu'on puisse annuler.</pre></div></li>
+</ol></div>
+<div class="way"><h3>Avec l'app Claude</h3><p>Sur le web ou sur ordinateur, sans terminal.</p><ol>
+<li><b>Télécharge le skill</b> et garde le fichier ZIP tel quel.<a class="dl" href="matiere.zip" download>Télécharger matiere.zip</a></li>
+<li><b>Active l'exécution de code</b> dans Paramètres, puis Capacités.</li>
+<li><b>Importe le ZIP.</b> Ouvre <a href="https://claude.ai/plugins">Plugins</a>, clique sur Ajouter, puis choisis d'importer un plugin. Si ton menu affiche Personnaliser, passe par Skills, puis +.</li>
+<li><b>Joins ta carte React</b> à une conversation et demande l'effet.<div class="cmd"><button>Copier</button><pre tabindex="0">Avec le skill Matière, fais que cette carte se froisse quand je la supprime.</pre></div></li>
+</ol></div>
+<div class="more"><h3>Avec un autre agent</h3><p>Cette commande détecte ton outil et y copie le skill.</p><div class="cmd"><button>Copier</button><pre tabindex="0">npx skills add hadhemi-gharbi/matiere</pre></div></div>
+<div class="more"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button>Copier</button><pre tabindex="0">/plugin uninstall matiere@matiere</pre></div></div>
 </div></section>
 <script>document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copié'}catch{b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1500)})</script>
 <script type="module" src="./fonts.ts"></script>

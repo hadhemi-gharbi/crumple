@@ -19,6 +19,12 @@ Ou dans un terminal, à la racine de ton projet :
 npx skills add hadhemi-gharbi/matiere
 ```
 
+Ou dans l'app Claude, sans terminal :
+
+1. Télécharge `matiere.zip` sur le site, ou crée-le avec `npm install` puis `npm run build` (il est dans `dist/`).
+2. Active l'exécution de code dans Paramètres, puis Capacités.
+3. Ouvre https://claude.ai/plugins, clique sur Ajouter et importe le ZIP.
+
 Puis demande simplement :
 
 > Quand je supprime une carte, je veux qu'elle se froisse et qu'on puisse annuler.

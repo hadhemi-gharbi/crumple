@@ -50,7 +50,7 @@ export function App() {
   return (
     <div className="page">
       <section className="intro">
-        <a className="home" href="../">Matière</a>
+        <a className="home" href="../index.html">Matière</a>
         <h1>De vraies cartes, du vrai papier.</h1>
         <p>Modifie un texte, coche une note, puis jette-la. C’est du HTML normal, froissé tel que tu l’as laissé.</p>
         <div className="code">
