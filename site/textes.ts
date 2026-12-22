@@ -3,6 +3,8 @@ const fr = {
   scene: {
     scenes: {
       papier: {
+        recit: "La carte ne réapparaît pas d’un coup. Elle ressort de la corbeille et se déplie, dans l’ordre inverse. On voit ce qu’on a rattrapé, et le papier s’en souvient.",
+        etapes: ["La carte, telle quelle", "Les premiers plis", "Elle se referme", "Une boule de papier", "Annulé : elle garde ses plis"],
         nom: "Papier",
         geste: "Supprimer",
         h: "Supprimer, c’est froisser.",
@@ -10,6 +12,8 @@ const fr = {
         b: "Supprimer",
       },
       tissu: {
+        recit: "La soie remonte par où elle est tombée. Chaque pli repasse dans l’autre sens, même les déchirures se recousent, et l’étoffe retrouve ses attaches.",
+        etapes: ["L’étoffe, bien tendue", "Elle se décroche", "Elle glisse", "Elle tombe", "Annulé : elle se raccroche"],
         nom: "Soie",
         geste: "Ignorer",
         h: "Ignorer, c’est décrocher.",
@@ -17,6 +21,8 @@ const fr = {
         b: "Tout ignorer",
       },
       verre: {
+        recit: "Les éclats remontent un par un et reprennent leur place exacte. Les fissures se referment jusqu’au point d’impact : l’erreur est réparée, et on l’a vue se réparer.",
+        etapes: ["La vitre, intacte", "Elle se fend", "Les éclats se détachent", "Tout s’effondre", "Annulé : elle se recolle"],
         nom: "Verre",
         geste: "Signaler une erreur",
         h: "Une erreur, ça casse.",
@@ -24,6 +30,8 @@ const fr = {
         b: "Provoquer une erreur",
       },
       sable: {
+        recit: "Chaque grain garde en mémoire sa place dans le message. Le vent tourne, la réponse se défait, et la lettre se récrit grain par grain, prête à être corrigée.",
+        etapes: ["Le message", "Il s’effrite", "De la poussière d’or", "La réponse est écrite", "Annulé : le message revient"],
         nom: "Poudre d’or",
         geste: "Envoyer",
         h: "Envoyer, c’est confier au vent.",
@@ -31,6 +39,8 @@ const fr = {
         b: "Envoyer",
       },
       liquide: {
+        recit: "Le vin redescend et emporte ce qu’il avait apporté. On ne coupe pas le chargement, on le vide : la carte revient à ce qu’elle était, sans saut.",
+        etapes: ["La carte, encore vide", "Le vin monte", "Presque pleine", "Tout est là", "Annulé : il redescend"],
         nom: "Vin",
         geste: "Charger",
         h: "Charger, c’est remplir.",
@@ -89,6 +99,8 @@ const en: typeof fr = {
   scene: {
     scenes: {
       papier: {
+        recit: "The card doesn’t just pop back. It leaves the bin and unfolds, in reverse. You see what you saved, and the paper remembers.",
+        etapes: ["The card, untouched", "The first creases", "It closes up", "A ball of paper", "Undone: the creases stay"],
         nom: "Paper",
         geste: "Delete",
         h: "To delete is to crumple.",
@@ -96,6 +108,8 @@ const en: typeof fr = {
         b: "Delete",
       },
       tissu: {
+        recit: "The silk climbs back the way it fell. Every fold plays in reverse, even the tears close up, and the fabric finds its pins again.",
+        etapes: ["The silk, pinned up", "It comes loose", "It slips", "It falls", "Undone: it hangs again"],
         nom: "Silk",
         geste: "Dismiss",
         h: "To dismiss is to let it fall.",
@@ -103,6 +117,8 @@ const en: typeof fr = {
         b: "Dismiss all",
       },
       verre: {
+        recit: "The shards rise one by one and return to their exact place. The cracks close back to the point of impact: the error is fixed, and you saw it happen.",
+        etapes: ["The pane, intact", "It cracks", "The shards come loose", "It all collapses", "Undone: whole again"],
         nom: "Glass",
         geste: "Report an error",
         h: "Errors shatter.",
@@ -110,6 +126,8 @@ const en: typeof fr = {
         b: "Trigger an error",
       },
       sable: {
+        recit: "Every grain remembers its place in the message. The wind turns, the reply comes apart, and the letter writes itself again, ready to be edited.",
+        etapes: ["The message", "It crumbles", "Gold dust", "The reply is written", "Undone: the message returns"],
         nom: "Gold dust",
         geste: "Send",
         h: "To send is to trust the wind.",
@@ -117,6 +135,8 @@ const en: typeof fr = {
         b: "Send",
       },
       liquide: {
+        recit: "The wine drains and takes back what it brought. You don’t cut the loading off, you empty it: the card returns to what it was, without a jump.",
+        etapes: ["The card, still empty", "The wine rises", "Nearly full", "It’s all there", "Undone: it drains away"],
         nom: "Wine",
         geste: "Load",
         h: "To load is to fill.",

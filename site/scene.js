@@ -139,6 +139,11 @@ step(t,moving){const h=this.h,v=this.v;if(moving&&t<2.7)for(let i=0;i<3;i++)this
  for(let q=0;q<2;q++){for(let i=0;i<48;i++){const l=h[Math.max(0,i-1)],r=h[Math.min(47,i+1)];v[i]+=(l+r-2*h[i])*.16-h[i]*.004;v[i]*=.991}let m=0;for(let i=0;i<48;i++){h[i]=clamp(h[i]+v[i],-.16,.16);m+=h[i]}m/=48;for(let i=0;i<48;i++)h[i]-=m}},
 pose(){},draw(t){setQuad();const l=ss(0,2.7,t)*1.2-.0;gl.uniform1fv(U.h,this.h.map(x=>x*Math.min(1,l*4)));gl.uniform1f(U.lvl,l<=0?-1:l);gl.uniform1f(U.clr,ss(2.75,3.4,t));quad.draw({kind:4,sa:.26})}};
 
+const images=import.meta.glob('./etapes/*/*.webp',{eager:true,query:'?url',import:'default'});
+const langue=document.documentElement.lang==='en'?'en':'fr';
+// La bande « remonter le temps » suit la matière choisie.
+const raconter=m=>{$('recit').textContent=m.recit;[...$('etapes').children].forEach((li,i)=>{li.querySelector('img').src=images[`./etapes/${langue}/${m.id}-${i+1}.webp`];li.querySelector('span').textContent=m.etapes[i]});
+ if(!still)for(const e of[$('recit'),$('etapes')])e.animate({opacity:[0,1]},{duration:300,easing:'ease-out'})};
 const M=[
 {id:'papier',...S.papier,bg:'#f8f2e7',arch:'#ecdfc8',o:paper,t:[note]},
 {id:'tissu',...S.tissu,bg:'#f9ede8',arch:'#eed3cb',o:cloth,t:[flag]},
@@ -150,11 +155,15 @@ const size=()=>{const r=$('slot').getBoundingClientRect(),b=$('binF').getBoundin
  cx=r.left+w/2;cy=r.top+r.height/2;bx=b.left+b.width/2;by=b.top+30;if(Math.abs(w-W)>1||!paper.m){W=w;H=w/1.5;for(const m of M)m.o.init();t=0;dir=0}};
 const prep=()=>{for(const m of M){m.tx=m.tx||m.t.map(mkTex);m.t.forEach((f,i)=>paint(m.tx[i],f))}};
 const ui=()=>{const o=cur.o,L=o===cloth;$('undo').disabled=L?!o.rec.length:t<=0;$('go').disabled=L?!!o.drop||(o.rec.length>0&&!o.live&&dir!=0):dir>0||t>=o.dur();if(!hold)$('time').value=L?(o.live?1000:o.rec.length?t/o.dur()*1000:0):t/o.dur()*1000;$('time').disabled=L&&!o.rec.length};
-const pick=(m,push)=>{cur=m;t=0;dir=0;paper.worn=0;cloth.reset();water.h.fill(0);water.v.fill(0);const s=document.documentElement.style;s.setProperty('--bg',m.bg);s.setProperty('--arch',m.arch);$('h').textContent=m.h;$('hint').textContent=m.p;$('go').textContent=m.b;document.querySelectorAll('.bin').forEach(b=>b.classList.toggle('on',m.o===paper));$('slot').style.cursor=m.o===cloth?'grab':'pointer';
- document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',M[i]===m));if(push)try{history.replaceState(null,'','#'+m.id)}catch{}};
+const pick=(m,push)=>{cur=m;t=0;dir=0;paper.worn=0;cloth.reset();water.h.fill(0);water.v.fill(0);const s=document.documentElement.style;s.setProperty('--bg',m.bg);s.setProperty('--arch',m.arch);raconter(m);$('h').textContent=m.h;$('hint').textContent=m.p;$('go').textContent=m.b;document.querySelectorAll('.bin').forEach(b=>b.classList.toggle('on',m.o===paper));$('slot').style.cursor=m.o===cloth?'grab':'pointer';
+ for(const n of['nav','choix'])[...$(n).children].forEach((b,i)=>b.setAttribute('aria-pressed',M[i]===m));
+ // Sur téléphone, la matière choisie reste visible dans les deux rangées.
+ for(const n of['nav','choix']){const r=$(n),b=r.children[M.indexOf(m)];r.scrollTo({left:b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+if(push)try{history.replaceState(null,'','#'+m.id)}catch{}};
 const go=()=>{if(cur.o===cloth){if(!cloth.live&&cloth.rec.length){dir=1;return}cloth.live=1;cloth.drop=1;return}if(still){t=cur.o.dur();return}dir=1};
 $('nav').innerHTML=M.map(m=>`<button type="button"><i class="${m.id}"></i><b>${m.nom}</b><span>${m.geste}</span></button>`).join('');
-[...$('nav').children].forEach((b,i)=>b.onclick=()=>pick(M[i],1));
+$('choix').innerHTML=M.map(m=>`<button type="button"><i class="${m.id}"></i>${m.nom}</button>`).join('');
+for(const n of['nav','choix'])[...$(n).children].forEach((b,i)=>b.onclick=()=>pick(M[i],1));
 $('go').onclick=()=>{if(cur.o===glass&&t<=0)glass.hit((rnd()-.5)*W*.6,(rnd()-.5)*H*.6);go()};
 const freeze=()=>{if(cur.o===cloth&&cloth.live){cloth.live=0;cloth.grab=-1;t=cloth.dur()}};
 $('undo').onclick=()=>{freeze();if(still){t=0;if(cur.o===cloth)cloth.reset()}else dir=-1};

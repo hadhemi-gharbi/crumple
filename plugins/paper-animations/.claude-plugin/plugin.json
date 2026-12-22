@@ -1,6 +1,6 @@
 {
   "name": "paper-animations",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Froisse une vraie carte React ou Angular comme du papier, et l'annule en remontant le temps",
   "author": {
     "name": "Hadhami Gharbi"

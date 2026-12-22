@@ -27,8 +27,9 @@ try { if (!localStorage.getItem('langue') && !/^fr/i.test(navigator.language)) l
 </div></div>
 
 <section id="temps" class="bord"><div>
-<div class="tete"><h2>Annuler, c’est remonter le temps.</h2><p>La carte ne réapparaît pas d’un coup. Elle ressort de la corbeille et se déplie, dans l’ordre inverse. On voit ce qu’on a rattrapé, et le papier s’en souvient.</p></div>
-<ol><li><img src="./etapes/1.webp" width="560" height="480" alt="La carte, plate" loading="lazy">La carte, telle quelle</li><li><img src="./etapes/2.webp" width="560" height="480" alt="La carte, pliée" loading="lazy">Les premiers plis</li><li><img src="./etapes/3.webp" width="560" height="480" alt="La carte, froissée à moitié" loading="lazy">Elle se referme</li><li><img src="./etapes/4.webp" width="560" height="480" alt="La carte, en boule" loading="lazy">Une boule de papier</li><li><img src="./etapes/5.webp" width="560" height="480" alt="La carte, revenue avec des plis" loading="lazy">Annulé : elle garde ses plis</li></ol>
+<div id="choix" role="group" aria-label="Choisir une matière"></div>
+<div class="tete"><h2>Annuler, c’est remonter le temps.</h2><p id="recit">La carte ne réapparaît pas d’un coup. Elle ressort de la corbeille et se déplie, dans l’ordre inverse. On voit ce qu’on a rattrapé, et le papier s’en souvient.</p></div>
+<ol id="etapes"><li><img src="./etapes/fr/papier-1.webp" width="560" height="480" alt="" loading="lazy"><span>La carte, telle quelle</span></li><li><img src="./etapes/fr/papier-2.webp" width="560" height="480" alt="" loading="lazy"><span>Les premiers plis</span></li><li><img src="./etapes/fr/papier-3.webp" width="560" height="480" alt="" loading="lazy"><span>Elle se referme</span></li><li><img src="./etapes/fr/papier-4.webp" width="560" height="480" alt="" loading="lazy"><span>Une boule de papier</span></li><li><img src="./etapes/fr/papier-5.webp" width="560" height="480" alt="" loading="lazy"><span>Annulé : elle garde ses plis</span></li></ol>
 </div></section>
 
 <section id="cartes" class="bord"><div id="demo"><h2>Essaie sur de vraies cartes.</h2></div></section>

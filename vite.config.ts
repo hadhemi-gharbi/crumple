@@ -11,7 +11,7 @@ export default defineConfig({
   build: {
     outDir: at('./dist'),
     emptyOutDir: true,
-    assetsInlineLimit: 100_000, // polices intégrées : la capture des cartes en a besoin
+    assetsInlineLimit: (file) => file.endsWith('.woff2'), // polices intégrées : la capture des cartes en a besoin
     rollupOptions: { input: [at('./site/index.html'), at('./site/en/index.html'), at('./site/react/index.html')] },
   },
 });

@@ -149,7 +149,7 @@ export class PaperSheet {
       this.done(false);
       return false;
     }
-    if (this.t >= DURATION) {
+    if (this.dir > 0 && this.t >= DURATION) {
       this.t = DURATION;
       this.busy = false;
       this.done(true);
