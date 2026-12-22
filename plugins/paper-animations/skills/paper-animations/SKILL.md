@@ -28,8 +28,9 @@ Si on ne précise pas, prends `papier` pour une suppression. Garde **une matièr
 
 ## Avant de commencer
 
-1. Lis `package.json` : il faut **React 18+** ou **Angular 18+**. Sinon, dis que le skill ne prend pas encore ce framework en charge et arrête-toi.
-2. Repère la liste, la carte et la fonction de suppression existantes.
+1. S'il n'y a pas de projet ouvert, demande le fichier de la carte et le `package.json`, ou propose une petite app d'exemple.
+2. Lis `package.json` : il faut **React 18+** ou **Angular 18+**. Sinon, dis que le skill ne prend pas encore ce framework en charge et arrête-toi.
+3. Repère la liste, la carte et la fonction de suppression existantes.
 
 L'effet convient à une carte ou à une note qu'on jette de temps en temps. Déconseille-le pour une ligne de tableau, une suppression en masse ou une action faite des dizaines de fois par jour.
 
@@ -99,13 +100,15 @@ Avec Angular 18, ajoute `standalone: true` au composant qui l'utilise. Adapte le
 L'ordre compte : la carte doit rester affichée dans la page tant qu'on peut annuler.
 
 1. Clic : marque l'élément `trashed: true`. Ne le retire pas du tableau.
-2. Fin du mouvement (`true`) : referme l'espace vide (par exemple `grid-template-rows: 1fr` vers `0fr`) et affiche « Annuler » quelques secondes.
+2. Fin du mouvement (`true`) : referme l'espace vide (par exemple `grid-template-rows: 1fr` vers `0fr`) et lance le délai. « Annuler » s'affiche dès le clic, pour qu'on puisse aussi annuler en plein mouvement.
 3. Annulation : repasse `trashed` à `false` et rouvre l'espace en même temps.
 4. Fin du délai : appelle l'API, puis retire l'élément. Si l'API échoue, repasse `trashed` à `false` et affiche l'erreur.
 
 Si l'app supprime déjà côté serveur au clic, demande avant de changer ce moment : fermer l'onglet pendant le délai annulerait la suppression.
 
 Garde une confirmation existante pour ce qui est irréversible. L'animation ne la remplace pas.
+
+Plusieurs cartes peuvent partir à la suite : garde **un délai par carte**, et « Annuler » ramène la dernière partie. Efface les délais quand la liste disparaît de l'écran.
 
 ## Règles
 
