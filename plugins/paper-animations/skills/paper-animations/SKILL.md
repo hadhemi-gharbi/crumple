@@ -35,7 +35,7 @@ L'effet convient à une carte ou à une note qu'on jette de temps en temps. Déc
 
 ## Installation
 
-1. Dans un dossier `matiere/` du projet, copie `assets/core/` **et** le dossier du framework, `assets/react/` ou `assets/angular/`. Garde les deux côte à côte : le second importe `../core/paper`.
+1. Dans un dossier `matiere/` du projet, copie `assets/core/` **et** le dossier du framework, `assets/react/` ou `assets/angular/`. Garde les deux côte à côte : le second importe `../core/sheet`.
 2. Installe la dépendance avec le gestionnaire du projet (npm, pnpm, yarn ou bun) : `html-to-image@^2.2.4`.
 
 ## React
