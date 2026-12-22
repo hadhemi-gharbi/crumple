@@ -69,10 +69,10 @@ header a{font-size:17px;font-weight:700;color:inherit;padding:10px 0}
 <section id="skill"><div>
 <div class="top"><h2>Installe-le dans Claude.</h2>
 <p>Matière est un skill gratuit. Il apprend à Claude à froisser les vraies cartes de ton app React, et à les faire revenir quand on annule. Le papier est prêt. Le tissu, le verre, le sable et le liquide sont encore des démos.</p>
-<p><a href="react/index.html">Essayer sur de vraies cartes</a> <a href="https://github.com/hadhemi-gharbi/matiere">Voir le code sur GitHub</a></p></div>
+<p><a href="react/index.html">Essayer sur de vraies cartes</a></p></div>
 <div class="way"><h3>Avec Claude Code</h3><p>Le plus simple : Claude modifie directement ton projet.</p><ol>
 <li><b>Ouvre ton projet React</b> dans un terminal et lance Claude Code.<div class="cmd"><button>Copier</button><pre tabindex="0">claude</pre></div></li>
-<li><b>Ajoute Matière</b> à tes sources de plugins.<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin marketplace add hadhemi-gharbi/matiere</pre></div></li>
+<li><b>Ajoute Matière</b> à tes sources de plugins.<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin marketplace add <span class="site"></span>/marketplace.json</pre></div></li>
 <li><b>Installe le skill.</b> Si Claude ne le voit pas ensuite, relance Claude Code.<div class="cmd"><button>Copier</button><pre tabindex="0">/plugin install matiere@matiere</pre></div></li>
 <li><b>Demande l'effet</b> avec tes mots.<div class="cmd"><button>Copier</button><pre tabindex="0">Quand je supprime une carte, je veux qu'elle se froisse et qu'on puisse annuler.</pre></div></li>
 </ol></div>
@@ -82,10 +82,10 @@ header a{font-size:17px;font-weight:700;color:inherit;padding:10px 0}
 <li><b>Importe le ZIP.</b> Ouvre <a href="https://claude.ai/plugins">Plugins</a>, clique sur Ajouter, puis choisis d'importer un plugin. Si ton menu affiche Personnaliser, passe par Skills, puis +.</li>
 <li><b>Joins ta carte React</b> à une conversation et demande l'effet.<div class="cmd"><button>Copier</button><pre tabindex="0">Avec le skill Matière, fais que cette carte se froisse quand je la supprime.</pre></div></li>
 </ol></div>
-<div class="more"><h3>Avec un autre agent</h3><p>Cette commande détecte ton outil et y copie le skill.</p><div class="cmd"><button>Copier</button><pre tabindex="0">npx skills add hadhemi-gharbi/matiere</pre></div></div>
+<div class="more"><h3>Avec un autre agent</h3><p>Cette commande détecte ton outil et y copie le skill.</p><div class="cmd"><button>Copier</button><pre tabindex="0">npx skills add <span class="site"></span></pre></div></div>
 <div class="more"><h3>Pour le retirer</h3><p>Dans Claude Code. Le code déjà ajouté à ton projet reste en place.</p><div class="cmd"><button>Copier</button><pre tabindex="0">/plugin uninstall matiere@matiere</pre></div></div>
 </div></section>
-<script>document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copié'}catch{b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1500)})</script>
+<script>document.querySelectorAll('.site').forEach(e=>e.textContent=location.origin);document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copié'}catch{b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1500)})</script>
 <script type="module" src="./fonts.ts"></script>
 <script>{
 const $=i=>document.getElementById(i),cv=$('gl'),gl=cv.getContext('webgl2',{stencil:true,antialias:true,alpha:true});
