@@ -1,9 +1,10 @@
 {
   "name": "paper-animations",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Dix animations de matière pour de vraies cartes React ou Angular (papier, soie, verre, or, vin, flamme, origami, pétales, encre, givre), qu'on annule en remontant le temps",
   "author": {
-    "name": "Hadhami Gharbi"
+    "name": "Hadhami Gharbi",
+    "url": "https://hadhamigharbi.dev"
   },
   "homepage": "https://crumple.froisse.workers.dev",
   "license": "MIT"

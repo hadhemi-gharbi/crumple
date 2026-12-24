@@ -1,6 +1,8 @@
 ---
 name: paper-animations
 description: Distinctive delete, dismiss, send and undo animations for React and Angular. The real HTML card crumples like paper, falls like silk, shatters like glass, blows away as gold dust, drowns in wine, burns, folds into a paper plane, sheds rose petals, floods with ink or freezes and melts, then comes back in reverse on undo. En français - papier froissé, soie, verre brisé, poudre d'or, vin, flamme, avion en papier, pétales, encre, givre, brûler ou jeter une carte, animation de suppression et d'annulation, Crumple.
+metadata:
+  author: Hadhami Gharbi
 ---
 
 # Paper animations

@@ -4,6 +4,8 @@
 
 Interface actions that behave like real materials. Deleting crumples paper, sharing folds a plane, and “Undo” turns back time.
 
+Created by [Hadhami Gharbi](https://hadhamigharbi.dev).
+
 [![The ten materials: paper, silk, glass, gold dust, wine, flame, origami, petals, ink and frost](docs/materials.jpg)](https://crumple.froisse.workers.dev/en/)
 
 `paper-animations` is a skill for Claude Code, the Claude app and other agents that read skills. It adds the effect to your React or Angular app, on your real HTML cards.

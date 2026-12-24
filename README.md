@@ -4,6 +4,8 @@
 
 Des actions d'interface qui se comportent comme de vraies matières. Supprimer froisse du papier, partager plie un avion, et « Annuler » remonte le temps.
 
+Créé par [Hadhami Gharbi](https://hadhamigharbi.dev).
+
 [![Les dix matières : papier, soie, verre, poudre d'or, vin, flamme, origami, pétales, encre et givre](docs/materials.jpg)](https://crumple.froisse.workers.dev/)
 
 `paper-animations` est un skill pour Claude Code, l'app Claude et les autres agents qui lisent les skills. Il ajoute l'effet à ton app React ou Angular, sur tes vraies cartes HTML.
